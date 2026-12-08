@@ -11,7 +11,7 @@ export async function generateMetadata() {
     settings,
     title: "Our Story | Pearl Reserves Cultured Pearl Standards",
     description:
-      "Discover Pearl Reserves: a curated house of fine cultured pearls across nine origins, with transparent millimetre sizing, grading and metal specifications on every piece.",
+      "Pearl Reserves is a curated house of fine cultured pearls from nine origins, with transparent millimetre sizing, grading and metal details on every piece.",
     path: "/about/",
     image: "/brand/origin-pearl-farm.webp",
   });
@@ -53,15 +53,15 @@ export default async function AboutPage() {
         ]}
       />
 
-      <section className="relative bg-[#0e1014] text-white overflow-hidden">
-        <img src="/brand/origin-pearl-farm.webp" alt="Diver tending pearl oysters on an ocean pearl farm" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/10" />
+      <section className="relative bg-[#f3eee5] text-[#0e1014] overflow-hidden">
+        <img src="/brand/origin-pearl-farm.webp" alt="Diver tending pearl oysters on an ocean pearl farm" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#fbf9f5] via-[#fbf9f5]/85 to-[#fbf9f5]/10" />
         <div className="relative container-lux py-28 lg:py-40">
-          <p className="eyebrow !text-[#e5d2a8] mb-5">Our Story</p>
-          <h1 className="font-serif font-light text-5xl sm:text-6xl lg:text-7xl leading-[1.03] max-w-3xl">
+          <p className="rise eyebrow mb-5">Our Story</p>
+          <h1 className="rise rise-1 font-serif font-light text-5xl sm:text-6xl lg:text-7xl leading-[1.03] max-w-3xl">
             A house devoted to the cultured pearl
           </h1>
-          <p className="mt-7 text-base sm:text-lg text-white/85 max-w-xl leading-relaxed">
+          <p className="rise rise-2 mt-7 text-base sm:text-lg text-[#45484f] max-w-xl leading-relaxed">
             Pearl Reserves brings together {products.length} pieces from {cats.pearl_categories.length} pearl origins, from
             Japanese Akoya to Golden South Sea, each described with the clarity a significant purchase deserves.
           </p>

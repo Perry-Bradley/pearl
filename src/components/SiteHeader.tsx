@@ -297,12 +297,12 @@ export function SiteHeader({
                     <span className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
                     <span className="absolute bottom-4 left-5 text-white font-serif text-xl">Pearl Necklaces</span>
                   </Link>
-                  <Link href="/guides/pearl-size-and-length-guide/" className="bg-[#0e1014] text-[#fbf9f5] p-7 flex flex-col justify-between">
+                  <Link href="/guides/pearl-size-and-length-guide/" className="bg-[#f3eee5] text-[#0e1014] p-7 flex flex-col justify-between hover:bg-[#ede5d6] transition-colors">
                     <span>
-                      <span className="eyebrow !text-[#d8bf8f] block mb-3">Sizing Guide</span>
+                      <span className="eyebrow block mb-3">Sizing Guide</span>
                       <span className="font-serif text-2xl leading-snug block">Find your perfect length &amp; millimetre size</span>
                     </span>
-                    <span className="text-[11px] tracking-[0.2em] uppercase text-[#d8bf8f]">Open size chart &rarr;</span>
+                    <span className="text-[11px] tracking-[0.2em] uppercase text-[#8c6e3b]">Open size chart &rarr;</span>
                   </Link>
                 </div>
               </div>

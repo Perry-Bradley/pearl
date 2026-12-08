@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Gem, Mail, Minus, Plus, ShieldCheck, Truck, RotateCcw } from "lucide-react";
+import { Gem, Mail, Minus, Plus, ShieldCheck, Truck, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
 import { formatUsd, imgSrcSet, thumbSrc } from "@/lib/format";
 import type { Product } from "@/lib/types";
 import { useBag } from "./BagContext";
@@ -53,7 +53,29 @@ export function ProductDetailClient({
   const currentVariant = hasOptions ? variantList[selectedVarIdx] : undefined;
   const displayPrice = currentVariant ? currentVariant.price : product.price_usd;
   const purchasable = product.in_stock && (!currentVariant || currentVariant.available);
-  const activeImg = images[activeIdx] || images[0];
+  const trackRef = useRef<HTMLDivElement>(null);
+  function goTo(idx: number) {
+    const track = trackRef.current;
+    if (!track) return;
+    const i = Math.max(0, Math.min(images.length - 1, idx));
+    track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    setActiveIdx(i);
+  }
+  // the photo that is mostly on screen becomes the active one (swipe, trackpad, arrows or thumbnails)
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActiveIdx(Number((e.target as HTMLElement).dataset.idx));
+        }
+      },
+      { root: track, threshold: 0.6 },
+    );
+    track.querySelectorAll<HTMLElement>(".gallery-slide").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [images.length]);
 
   const keySpecs = [
     product.pearl_size && { k: "Size", v: product.pearl_size },
@@ -78,18 +100,18 @@ export function ProductDetailClient({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-      {/* Gallery */}
+      {/* Gallery: swipe on phones, arrows / trackpad on desktop, thumbnails jump to a photo */}
       <div className="lg:col-span-7 flex flex-col-reverse lg:flex-row gap-4">
         {images.length > 1 && (
-          <div className="flex lg:flex-col gap-3 overflow-x-auto lg:overflow-visible lg:w-20 shrink-0">
+          <div className="hidden sm:flex lg:flex-col gap-3 overflow-x-auto lg:overflow-visible lg:w-20 shrink-0">
             {images.map((im, idx) => (
               <button
                 key={im.src}
                 type="button"
-                onClick={() => setActiveIdx(idx)}
+                onClick={() => goTo(idx)}
                 aria-label={`View image ${idx + 1} of ${images.length}`}
                 aria-current={idx === activeIdx}
-                className={`w-20 h-24 shrink-0 overflow-hidden cursor-pointer transition-all border bg-[#f3efe8] ${
+                className={`w-20 h-24 shrink-0 overflow-hidden cursor-pointer transition-all duration-300 border bg-[#f3efe8] ${
                   idx === activeIdx ? "border-[#0e1014]" : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >
@@ -98,18 +120,64 @@ export function ProductDetailClient({
             ))}
           </div>
         )}
-        <div className="flex-1 aspect-[4/5] bg-[#f3efe8] overflow-hidden">
-          <img
-            src={activeImg.src}
-            srcSet={imgSrcSet(activeImg.src, activeImg.w)}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            alt={activeIdx === 0 ? product.title : `${product.title} – view ${activeIdx + 1}`}
-            width={activeImg.w}
-            height={activeImg.h}
-            fetchPriority="high"
-            decoding="async"
-            className="pr-photo w-full h-full object-cover"
-          />
+        <div className="relative flex-1 group/gallery">
+          <div
+            ref={trackRef}
+            className="gallery-track aspect-[4/5] bg-[#f3efe8]"
+            aria-roledescription="carousel"
+            aria-label={`${product.title} photos`}
+          >
+            {images.map((im, idx) => (
+              <div key={im.src} data-idx={idx} className="gallery-slide" aria-roledescription="slide" aria-label={`${idx + 1} of ${images.length}`}>
+                <img
+                  src={im.src}
+                  srcSet={imgSrcSet(im.src, im.w)}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={idx === 0 ? product.title : `${product.title} – view ${idx + 1}`}
+                  width={im.w}
+                  height={im.h}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  decoding="async"
+                  draggable={false}
+                  className="pr-photo w-full h-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => goTo(activeIdx - 1)}
+                disabled={activeIdx === 0}
+                aria-label="Previous image"
+                className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center bg-white/85 backdrop-blur text-[#0e1014] opacity-0 group-hover/gallery:opacity-100 disabled:!opacity-0 transition-opacity duration-300"
+              >
+                <ChevronLeft className="w-5 h-5" strokeWidth={1.4} />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(activeIdx + 1)}
+                disabled={activeIdx === images.length - 1}
+                aria-label="Next image"
+                className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 items-center justify-center bg-white/85 backdrop-blur text-[#0e1014] opacity-0 group-hover/gallery:opacity-100 disabled:!opacity-0 transition-opacity duration-300"
+              >
+                <ChevronRight className="w-5 h-5" strokeWidth={1.4} />
+              </button>
+              <div className="absolute bottom-4 inset-x-0 flex justify-center gap-2 pointer-events-none">
+                {images.map((im, idx) => (
+                  <span
+                    key={im.src}
+                    className={`h-[3px] rounded-full transition-all duration-500 ${idx === activeIdx ? "w-6 bg-[#0e1014]" : "w-2 bg-[#0e1014]/25"}`}
+                  />
+                ))}
+              </div>
+              <span className="absolute top-4 right-4 text-[10.5px] tracking-[0.18em] text-[#0e1014]/70 bg-white/70 backdrop-blur px-2.5 py-1">
+                {activeIdx + 1} / {images.length}
+              </span>
+            </>
+          )}
         </div>
       </div>
 

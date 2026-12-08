@@ -137,10 +137,7 @@ export function SiteFooter({
           <span className="tracking-[0.04em] text-center max-w-xl">
             {payLine ? `${payLine}. ` : ""}Payment details are sent by email.
           </span>
-          <div className="flex gap-5">
-            <a href="/sitemap.xml" className="hover:text-white">Sitemap</a>
-            <a href="/rss.xml" className="hover:text-white">RSS</a>
-          </div>
+          <Link href="/shipping-and-returns/" className="hover:text-white">Shipping &amp; Returns</Link>
         </div>
       </div>
     </footer>

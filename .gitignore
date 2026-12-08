@@ -27,3 +27,4 @@ data/store/inquiries.json
 !.env.example
 *.tsbuildinfo
 .vercel/
+.vercel

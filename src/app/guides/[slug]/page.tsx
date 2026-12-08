@@ -170,18 +170,18 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
               </ul>
             </section>
 
-            <div className="bg-[#0e1014] text-[#fbf9f5] p-7 mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-[#f3eee5] border border-[#e4ddd0] text-[#0e1014] p-7 mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <p className="text-[10px] tracking-[0.2em] uppercase text-[#c9a96e] font-semibold">
+                <p className="text-[10px] tracking-[0.2em] uppercase text-[#8c6e3b] font-semibold">
                   Shop the Collections
                 </p>
-                <p className="font-serif text-2xl text-white mt-1 m-0">
+                <p className="font-serif text-2xl text-[#0e1014] mt-1 m-0">
                   Compare Real Cultured Pearls Across 9 Origins
                 </p>
               </div>
               <Link
                 href="/collections/akoya-pearls/"
-                className="bg-[#b5945b] text-white text-xs tracking-[0.16em] uppercase px-6 py-3.5 no-underline hover:bg-[#9c7a44] shrink-0"
+                className="bg-[#0e1014] text-white text-xs tracking-[0.16em] uppercase px-6 py-3.5 no-underline hover:bg-[#8c6e3b] shrink-0"
               >
                 Shop Collections
               </Link>

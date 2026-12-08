@@ -25,10 +25,10 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <p className="eyebrow mb-4">{eyebrow}</p>
-        <h1 className={`display-title text-4xl sm:text-5xl lg:text-6xl max-w-4xl ${centered ? "mx-auto" : ""}`}>{title}</h1>
+        <p className="rise eyebrow mb-4">{eyebrow}</p>
+        <h1 className={`rise rise-1 display-title text-4xl sm:text-5xl lg:text-6xl max-w-4xl ${centered ? "mx-auto" : ""}`}>{title}</h1>
         {intro && (
-          <p className={`text-[15px] sm:text-base text-[#45484f] leading-[1.8] max-w-2xl mt-6 ${centered ? "mx-auto" : ""}`}>{intro}</p>
+          <p className={`rise rise-2 text-[15px] sm:text-base text-[#45484f] leading-[1.8] max-w-2xl mt-6 ${centered ? "mx-auto" : ""}`}>{intro}</p>
         )}
       </div>
     </section>

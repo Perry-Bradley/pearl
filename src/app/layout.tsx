@@ -1,3 +1,4 @@
+import { Motion } from "@/components/Motion";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
@@ -93,6 +94,7 @@ export default async function RootLayout({
             spotlightUrl={spotlight ? `/products/${spotlight.url_slug}/` : "/collections/akoya-pearls/"}
           />
           <main id="main-content" className="flex-1">{children}</main>
+          <Motion />
           <SiteFooter
             settings={settings}
             pearlCategories={cats.pearl_categories}

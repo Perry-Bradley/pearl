@@ -362,3 +362,109 @@ body {
   border: 1px solid #8c6e3b;
   transform: rotate(45deg);
 }
+
+/* Product gallery: native swipe with snap points */
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ---------- Motion ---------- */
+/* Scroll reveal: added by components/Motion.tsx only to content below the fold */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero intro: slow settle of the photography, then the words rise in sequence */
+@keyframes hero-settle {
+  from { transform: scale(1.09); filter: brightness(0.82); }
+  to { transform: scale(1); filter: brightness(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-settle { animation: hero-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise { animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.25s; }
+.rise-2 { animation-delay: 0.45s; }
+.rise-3 { animation-delay: 0.65s; }
+.rise-4 { animation-delay: 0.85s; }
+.hero-rule {
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: #e5d2a8;
+  transform-origin: center;
+  animation: line-grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* Buttons: soft sheen on hover */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn:hover::after { transform: translateX(120%); }
+
+/* Brand / origin band: continuous slide, pauses on hover */
+.marquee {
+  display: flex;
+  width: max-content;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  animation: marquee 48s linear infinite;
+}
+@media (min-width: 640px) {
+  .marquee-row { gap: 3.5rem; padding-right: 3.5rem; }
+}
+.marquee:hover .marquee-row { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Image tiles: slow, smooth zoom */
+main a img { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+  .hero-settle, .rise, .hero-rule, .marquee-row { animation: none; }
+  .btn::after { display: none; }
+}

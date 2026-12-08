@@ -48,6 +48,14 @@ export async function POST(req: Request) {
     bing_verification: String(body.bing_verification ?? settings.bing_verification).trim(),
     indexnow_key: String(body.indexnow_key ?? settings.indexnow_key).trim(),
     prices_confirmed: Boolean(body.prices_confirmed),
+    partner_brands:
+      typeof body.partner_brands_text === "string"
+        ? body.partner_brands_text.split("\n").map((b) => b.trim()).filter(Boolean).slice(0, 40)
+        : settings.partner_brands || [],
+    trustpilot_url: String(body.trustpilot_url ?? settings.trustpilot_url ?? "").trim(),
+    trustpilot_business_id: String(body.trustpilot_business_id ?? settings.trustpilot_business_id ?? "")
+      .trim()
+      .replace(/[^a-zA-Z0-9]/g, ""),
   };
 
   await saveSettings(updated);

@@ -1,3 +1,5 @@
+import { BrandMarquee } from "@/components/BrandMarquee";
+import { TrustBand } from "@/components/TrustBand";
 import Link from "next/link";
 import { Gem, Globe2, Sparkles, UserRound } from "lucide-react";
 import { pickEditorialImage } from "@/components/CollectionParts";
@@ -52,6 +54,10 @@ export default async function HomePage() {
     getRatingSummaryMap(),
     getLatestApprovedReviews(3),
   ]);
+  const siteRating = Object.values(ratings).reduce(
+    (acc, r) => ({ sum: acc.sum + r.avg * r.count, count: acc.count + r.count }),
+    { sum: 0, count: 0 },
+  );
   const productById = new Map(products.map((p) => [p.product_id, p]));
 
   const byPearlCat = new Map<string, Product[]>();
@@ -134,7 +140,7 @@ export default async function HomePage() {
             height={1600}
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-[center_35%]"
+            className="hero-settle w-full h-full object-cover object-[center_35%]"
           />
           <img
             src="/brand/editorial-baroque-set.webp"
@@ -142,20 +148,21 @@ export default async function HomePage() {
             width={933}
             height={1400}
             decoding="async"
-            className="hidden lg:block w-full h-full object-cover object-[center_30%]"
+            className="hero-settle hidden lg:block w-full h-full object-cover object-[center_30%]"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
         <div className="absolute inset-x-0 bottom-0">
-          <div className="container-lux pb-14 lg:pb-20 text-center text-white animate-fade-up">
-            <p className="eyebrow !text-[#e5d2a8] mb-5">Pearl Reserves · Fine Cultured Pearls</p>
-            <h1 className="font-serif font-light text-[40px] sm:text-6xl lg:text-[76px] leading-[1.02] tracking-[-0.01em] max-w-4xl mx-auto">
+          <div className="container-lux pb-14 lg:pb-20 text-center text-white">
+            <span className="hero-rule" aria-hidden="true" />
+            <p className="rise rise-1 eyebrow !text-[#e5d2a8] mb-5">Pearl Reserves · Fine Cultured Pearls</p>
+            <h1 className="rise rise-2 font-serif font-light text-[40px] sm:text-6xl lg:text-[76px] leading-[1.02] tracking-[-0.01em] max-w-4xl mx-auto">
               Fine Cultured Pearl Jewelry from Nine Origins
             </h1>
-            <p className="mt-6 text-[15px] sm:text-[17px] text-white/85 max-w-2xl mx-auto leading-relaxed">
+            <p className="rise rise-3 mt-6 text-[15px] sm:text-[17px] text-white/85 max-w-2xl mx-auto leading-relaxed">
               Akoya, Tahitian, South Sea and rare collector pearls, each graded and fully documented.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="rise rise-4 mt-9 flex flex-wrap justify-center gap-3">
               <Link href="/jewelry/necklaces-and-strands/" className="btn bg-white text-[#0e1014] border border-white hover:bg-transparent hover:text-white">
                 Shop Pearl Necklaces
               </Link>
@@ -166,6 +173,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <BrandMarquee brands={settings.partner_brands} />
 
       {/* ============ SERVICES ============ */}
       <section className="border-b border-[#e4ddd0] bg-[#fbf9f5]">
@@ -303,6 +312,13 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <TrustBand
+        rating={{ avg: siteRating.count ? siteRating.sum / siteRating.count : 0, count: siteRating.count }}
+        trustpilotUrl={settings.trustpilot_url}
+        trustpilotBusinessId={settings.trustpilot_business_id}
+        domain={settings.domain.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+      />
+
       {/* ============ CLIENT REVIEWS (only when genuine approved reviews exist) ============ */}
       {latestReviews.length > 0 && (
         <section className="bg-[#f3eee5] border-y border-[#e4ddd0] py-20 lg:py-24">
@@ -383,38 +399,38 @@ export default async function HomePage() {
       </section>
 
       {/* ============ ORIGINS STORY ============ */}
-      <section className="bg-[#0e1014] text-[#fbf9f5]">
+      <section className="bg-[#f3eee5] text-[#0e1014] border-y border-[#e4ddd0]">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 flex items-center order-2 lg:order-1">
             <div className="container-lux lg:!pr-16 py-16 lg:py-24 max-w-2xl lg:ml-auto">
-              <p className="eyebrow !text-[#d8bf8f] mb-4">From Lagoon to Clasp</p>
-              <h2 className="font-serif font-light text-4xl sm:text-5xl leading-[1.08] mb-6">
+              <p className="eyebrow mb-4">From Lagoon to Clasp</p>
+              <h2 className="font-serif font-light text-4xl sm:text-5xl leading-[1.08] mb-6 text-[#0e1014]">
                 Each pearl is years in the making
               </h2>
-              <p className="text-[15px] text-[#c9c2b5] leading-[1.85] mb-5">
+              <p className="text-[15px] text-[#45484f] leading-[1.85] mb-5">
                 A cultured pearl grows slowly inside a living oyster or mussel. That takes around a year for an Akoya and
                 two years or more for a South Sea pearl. Warm lagoons, clean water and patient pearl farmers decide its
                 luster, color and size.
               </p>
-              <p className="text-[15px] text-[#c9c2b5] leading-[1.85] mb-10">
+              <p className="text-[15px] text-[#45484f] leading-[1.85] mb-10">
                 We describe every pearl clearly: its species, origin, millimetre size, grade and setting metal. You
                 know exactly what you are choosing.
               </p>
-              <dl className="grid grid-cols-3 gap-6 border-t border-white/15 pt-8 mb-10">
+              <dl className="grid grid-cols-3 gap-6 border-t border-[#dcd4c5] pt-8 mb-10">
                 <div>
-                  <dt className="text-[10.5px] tracking-[0.18em] uppercase text-[#bdb6a9]">Pearl origins</dt>
-                  <dd className="font-serif text-4xl text-white mt-1">{cats.pearl_categories.length}</dd>
+                  <dt className="text-[10.5px] tracking-[0.18em] uppercase text-[#7c7a74]">Pearl origins</dt>
+                  <dd className="font-serif text-4xl text-[#0e1014] mt-1">{cats.pearl_categories.length}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10.5px] tracking-[0.18em] uppercase text-[#bdb6a9]">Curated pieces</dt>
-                  <dd className="font-serif text-4xl text-white mt-1">{products.length}</dd>
+                  <dt className="text-[10.5px] tracking-[0.18em] uppercase text-[#7c7a74]">Curated pieces</dt>
+                  <dd className="font-serif text-4xl text-[#0e1014] mt-1">{products.length}</dd>
                 </div>
                 <div>
-                  <dt className="text-[10.5px] tracking-[0.18em] uppercase text-[#bdb6a9]">Expert guides</dt>
-                  <dd className="font-serif text-4xl text-white mt-1">{guides.length}</dd>
+                  <dt className="text-[10.5px] tracking-[0.18em] uppercase text-[#7c7a74]">Expert guides</dt>
+                  <dd className="font-serif text-4xl text-[#0e1014] mt-1">{guides.length}</dd>
                 </div>
               </dl>
-              <Link href="/about/" className="btn btn-outline-light">Our Story</Link>
+              <Link href="/about/" className="btn btn-outline">Our Story</Link>
             </div>
           </div>
           <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-[720px] order-1 lg:order-2">
@@ -538,21 +554,21 @@ export default async function HomePage() {
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[#0e1014]/70" />
-        <div className="relative container-lux py-24 lg:py-32 text-center text-white">
-          <p className="eyebrow !text-[#e5d2a8] mb-4">Bespoke Service</p>
+        <div className="absolute inset-0 bg-[#fbf9f5]/80" />
+        <div className="relative container-lux py-24 lg:py-32 text-center text-[#0e1014]">
+          <p className="eyebrow mb-4">Bespoke Service</p>
           <h2 className="font-serif font-light text-4xl sm:text-5xl lg:text-6xl max-w-3xl mx-auto leading-[1.08]">
             Let a pearl specialist find your perfect piece
           </h2>
-          <p className="mt-6 text-[15px] text-white/80 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-6 text-[15px] text-[#45484f] max-w-xl mx-auto leading-relaxed">
             Custom strand lengths, loose-pearl matching for engagement and heirloom commissions, and personal guidance for
             significant purchases.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/contact/" className="btn bg-white text-[#0e1014] border border-white hover:bg-transparent hover:text-white">
+            <Link href="/contact/" className="btn btn-dark">
               Contact Our Concierge
             </Link>
-            <Link href="/collections/loose-pearls-and-strands/" className="btn btn-outline-light">Shop Loose Pearls</Link>
+            <Link href="/collections/loose-pearls-and-strands/" className="btn btn-outline">Shop Loose Pearls</Link>
           </div>
         </div>
       </section>

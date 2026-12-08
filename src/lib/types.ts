@@ -89,6 +89,12 @@ export interface SiteSettings {
   bing_verification: string;
   indexnow_key: string;
   prices_confirmed: boolean;
+  /** Brands the store really works with, one name each. Shown in the homepage brand slider. */
+  partner_brands?: string[];
+  /** Public Trustpilot review page, e.g. https://www.trustpilot.com/review/pearlreserves.com */
+  trustpilot_url?: string;
+  /** Trustpilot "Business Unit ID" for the official TrustBox widget (from Trustpilot Business). */
+  trustpilot_business_id?: string;
   /** Checkout payment methods, editable in Admin → Payments. Falls back to DEFAULT_PAYMENT_METHODS. */
   payment_methods?: PaymentMethod[];
   cookie_secret: string;

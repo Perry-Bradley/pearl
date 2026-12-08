@@ -56,6 +56,7 @@ export function AdminDashboardClient({
 
   const [settings, setSettings] = useState(initialSettings);
   const [sameAsStr, setSameAsStr] = useState(JSON.stringify(initialSettings.same_as || []));
+  const [brandsText, setBrandsText] = useState((initialSettings.partner_brands || []).join("\n"));
   const [newPw, setNewPw] = useState("");
 
   const [gscProp, setGscProp] = useState(connectionsMasked.gsc_property);
@@ -161,7 +162,7 @@ export function AdminDashboardClient({
   async function saveSettingsForm(e: React.FormEvent) {
     e.preventDefault();
     try {
-      await postAdmin("/api/admin/settings/", { ...settings, same_as_json: sameAsStr });
+      await postAdmin("/api/admin/settings/", { ...settings, same_as_json: sameAsStr, partner_brands_text: brandsText });
       setStatus({ msg: "Site settings saved and storefront revalidated.", ok: true });
       router.refresh();
     } catch (e2) {
@@ -505,6 +506,20 @@ export function AdminDashboardClient({
             <div>
               <label className="block text-xs font-semibold uppercase mb-1">Social Profile Links (sameAs JSON array)</label>
               <input type="text" value={sameAsStr} onChange={(e) => setSameAsStr(e.target.value)} className="w-full border border-[#dcd4c5] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase mb-1">Brands we work with (one per line, homepage slider)</label>
+              <textarea rows={4} value={brandsText} onChange={(e) => setBrandsText(e.target.value)} placeholder={"Only brands you really work with.\nLeave empty to show pearl origins instead."} className="w-full border border-[#dcd4c5] px-3 py-2 text-sm" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1">Trustpilot review page URL</label>
+                <input type="url" value={settings.trustpilot_url || ""} onChange={(e) => setSettings({ ...settings, trustpilot_url: e.target.value })} placeholder="https://www.trustpilot.com/review/pearlreserves.com" className="w-full border border-[#dcd4c5] px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase mb-1">Trustpilot Business Unit ID (TrustBox)</label>
+                <input type="text" value={settings.trustpilot_business_id || ""} onChange={(e) => setSettings({ ...settings, trustpilot_business_id: e.target.value })} className="w-full border border-[#dcd4c5] px-3 py-2 text-sm" />
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>

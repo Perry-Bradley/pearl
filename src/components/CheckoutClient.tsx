@@ -169,14 +169,14 @@ export function CheckoutClient({
           {/* LEFT: details */}
           <div className="lg:col-span-7 space-y-12">
             {/* How it works */}
-            <div className="bg-[#0e1014] text-[#fbf9f5] p-7 sm:p-8">
-              <p className="eyebrow !text-[#d8bf8f] mb-5">How ordering works</p>
+            <div className="bg-[#f3eee5] border border-[#e4ddd0] text-[#0e1014] p-7 sm:p-8">
+              <p className="eyebrow mb-5">How ordering works</p>
               <ol className="grid sm:grid-cols-3 gap-6">
                 {STEPS.map((s) => (
                   <li key={s.n}>
-                    <span className="font-serif text-3xl text-[#d8bf8f]">0{s.n}</span>
+                    <span className="font-serif text-3xl text-[#8c6e3b]">0{s.n}</span>
                     <p className="text-sm font-semibold mt-1 mb-1">{s.title}</p>
-                    <p className="text-xs text-[#bdb6a9] leading-relaxed">{s.body}</p>
+                    <p className="text-xs text-[#5d5c57] leading-relaxed">{s.body}</p>
                   </li>
                 ))}
               </ol>

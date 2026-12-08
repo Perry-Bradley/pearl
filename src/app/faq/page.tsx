@@ -95,10 +95,10 @@ export default async function FaqPage() {
           ))}
         </div>
         <aside className="lg:col-span-4">
-          <div className="bg-[#0e1014] text-white p-8">
-            <p className="eyebrow !text-[#d8bf8f] mb-3">Still have a question?</p>
+          <div className="bg-[#f3eee5] border border-[#e4ddd0] text-[#0e1014] p-8">
+            <p className="eyebrow mb-3">Still have a question?</p>
             <p className="font-serif text-2xl mb-6">Our pearl specialists reply personally within one business day.</p>
-            <Link href="/contact/" className="btn btn-gold w-full">Contact Concierge</Link>
+            <Link href="/contact/" className="btn btn-dark w-full">Contact Concierge</Link>
           </div>
           <Link href="/guides/" className="mt-6 inline-block link-underline">Read all buying guides</Link>
         </aside>
