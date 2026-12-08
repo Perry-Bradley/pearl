@@ -1,0 +1,29 @@
+# Dependencies & Next.js build
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+data/*.db
+data/store/login_attempts.json
+data/store/connections.json
+
+# Note: pearl_catalog/ and public/media/ hold ~611MB of product images.
+# Use Git LFS or object storage if pushing to a remote repository with size limits.
+pearl_catalog/
+public/media/
+
+# Customer order requests (personal data)
+data/store/orders.json
+data/store/inquiries.json
+
+# Local secrets and build state
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.vercel/
