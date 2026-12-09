@@ -61,8 +61,13 @@ export async function getAllReviews(): Promise<ProductReview[]> {
 }
 
 export async function saveAllReviews(reviews: ProductReview[]): Promise<void> {
-  fs.mkdirSync(path.dirname(REVIEWS_PATH), { recursive: true });
-  fs.writeFileSync(REVIEWS_PATH, JSON.stringify(reviews, null, 2), "utf-8");
+  try {
+    fs.mkdirSync(path.dirname(REVIEWS_PATH), { recursive: true });
+    fs.writeFileSync(REVIEWS_PATH, JSON.stringify(reviews, null, 2), "utf-8");
+  } catch (err) {
+    // Read-only runtime (Vercel): Supabase already holds the change.
+    if (!supabaseConfig()) throw err;
+  }
 }
 
 export async function addReview(

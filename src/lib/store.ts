@@ -53,8 +53,14 @@ export async function getProducts(): Promise<Product[]> {
 }
 
 export async function saveProducts(products: Product[]): Promise<void> {
-  writeJsonFile("products.json", products);
   const cfg = supabaseConfig();
+  if (process.env.VERCEL) {
+    if (!cfg) throw new Error("Persistent product storage unavailable");
+    const result = await supabaseFetch("pr_products", "POST", "?on_conflict=product_id", products);
+    if (result === null) throw new Error("Persistent product storage unavailable");
+    return;
+  }
+  writeJsonFile("products.json", products);
   if (cfg) {
     await supabaseFetch("pr_products", "POST", "?on_conflict=product_id", products);
   }
