@@ -196,12 +196,15 @@ function itemsTable(order: OrderRequest, domain: string): string {
 <td style="padding:14px 0;text-align:right;font-family:Georgia,serif;font-size:20px;color:#0e1014">${formatUsd(order.subtotal)}</td></tr></table>`;
 }
 
-export function emailShell(inner: string): string {
+export function emailShell(inner: string, domain = "https://pearlreserves.com"): string {
   return `<!doctype html><html><body style="margin:0;background:#f7f4ee;padding:32px 16px">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;max-width:600px">
-<tr><td style="background:#0e1014;padding:26px;text-align:center;font-family:Georgia,serif;font-size:22px;letter-spacing:6px;color:#ffffff">PEARL RESERVES</td></tr>
+<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;max-width:600px;border:1px solid #e4ddd0">
+<tr><td style="padding:30px 36px 22px;text-align:center;border-bottom:1px solid #e4ddd0">
+<img src="${esc(domain)}/icon-192.png" width="64" height="64" alt="Pearl Reserves" style="display:inline-block;border-radius:50%">
+<div style="margin-top:10px;font-family:Georgia,serif;font-size:15px;letter-spacing:6px;color:#8c6e3b">PEARL RESERVES</div></td></tr>
 <tr><td style="padding:32px 36px;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#2c2f36">${inner}</td></tr>
+<tr><td style="padding:18px 36px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#8a8780;background:#fbf9f5">Questions? Just reply to this email.<br><a href="${esc(domain)}" style="color:#8c6e3b;text-decoration:none">${esc(domain.replace(/^https?:\/\//, ""))}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -235,7 +238,7 @@ export async function sendOrderEmails(
     ? `<div style="margin-top:12px;padding:12px;background:#ffffff;border:1px solid #e4ddd0;font-family:Arial,sans-serif;font-size:13px;line-height:1.6">
 <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8c6e3b;margin-bottom:6px">Payment details</div>
 ${esc(method.instructions).replace(/\n/g, "<br>")}
-<div style="margin-top:8px;color:#777;font-size:12px">Please quote your order reference ${esc(order.ref)} with your payment. Wait for your formal invoice confirming the final amount (shipping is free) before paying.</div>
+<div style="margin-top:8px;color:#777;font-size:12px">Quote your order reference ${esc(order.ref)} when you pay.</div>
 </div>`
     : "";
   const address = [c.address1, c.address2, `${c.city}${c.region ? ", " + c.region : ""} ${c.postal_code}`, c.country]
@@ -243,19 +246,29 @@ ${esc(method.instructions).replace(/\n/g, "<br>")}
     .map(esc)
     .join("<br>");
 
+  const step = (n: number, title: string, text: string) => `<tr>
+<td width="34" valign="top" style="padding:0 0 14px"><div style="width:26px;height:26px;line-height:26px;border-radius:50%;background:#f3eee5;color:#8c6e3b;text-align:center;font-family:Georgia,serif;font-size:14px">${n}</div></td>
+<td valign="top" style="padding:2px 0 14px"><strong style="color:#0e1014">${title}</strong><br><span style="color:#5d5c57">${text}</span></td></tr>`;
+
   const customerHtml = emailShell(`
-<p style="font-family:Georgia,serif;font-size:24px;color:#0e1014;margin:0 0 6px">Thank you, ${esc(c.first_name)}.</p>
-<p style="margin:0 0 20px">We have received your order request <strong>${esc(order.ref)}</strong>. Your pieces are now reserved while a pearl specialist reviews your order.</p>
-<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:#f7f4ee"><tr><td style="padding:16px 18px">
-<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8c6e3b;margin-bottom:6px">Your payment method</div>
-<div style="font-family:Georgia,serif;font-size:18px;color:#0e1014">${esc(pay)}</div>
-<div style="margin-top:6px">Within one business day we will email you a formal invoice with the final amount (shipping is free) and the payment details for ${esc(pay)}. No payment has been taken.</div>
+<p style="font-family:Georgia,serif;font-size:26px;color:#0e1014;margin:0 0 8px">Thank you, ${esc(c.first_name)}.</p>
+<p style="margin:0 0 22px">We've received your order <strong>${esc(order.ref)}</strong> and your pieces are reserved for you.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px;background:#fbf9f5;border-left:3px solid #b5945b"><tr><td style="padding:16px 18px">
+<div style="font-family:Georgia,serif;font-size:17px;color:#0e1014;margin-bottom:4px">No payment has been taken.</div>
+<div>We'll email you an invoice with <strong>the payment details for ${esc(pay)}</strong> within one business day. Please wait for it before paying.</div>
 ${instructions}
 </td></tr></table>
+<p style="margin:0 0 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8c6e3b">What happens next</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px">
+${step(1, "We check your order", "A pearl specialist confirms every piece is ready.")}
+${step(2, "You get your invoice", `The final amount and how to pay by ${esc(pay)}. Shipping is free.`)}
+${step(3, "We ship it, insured", "Once payment arrives, your order ships with tracking.")}
+</table>
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8c6e3b">Your order</p>
 ${itemsTable(order, domain)}
-<p style="margin:24px 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#555">Delivery address</p>
-<p style="margin:0 0 20px">${address}</p>
-<p style="margin:0;font-size:12px;color:#777">For your security, Pearl Reserves will never ask for card numbers by email. Please verify any payment instructions you receive by replying to this message.</p>`);
+<p style="margin:22px 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8c6e3b">Delivering to</p>
+<p style="margin:0 0 22px">${address}</p>
+<p style="margin:0;font-size:12px;color:#8a8780">For your safety, we will never ask for card numbers by email.</p>`, domain);
 
   const storeHtml = emailShell(`
 <p style="font-family:Georgia,serif;font-size:22px;color:#0e1014;margin:0 0 14px">New order request ${esc(order.ref)}</p>
@@ -264,7 +277,7 @@ ${itemsTable(order, domain)}
 <p style="margin:0 0 16px"><strong>Payment preference:</strong> ${esc(pay)}${order.gift ? " · <strong>Gift wrapping requested</strong>" : ""}</p>
 ${order.notes ? `<p style="margin:0 0 16px;padding:12px;background:#f7f4ee"><strong>Client notes:</strong><br>${esc(order.notes).replace(/\n/g, "<br>")}</p>` : ""}
 ${itemsTable(order, domain)}
-<p style="margin:20px 0 0"><a href="${esc(domain)}/admin/" style="color:#8c6e3b">Open the admin dashboard &rarr;</a></p>`);
+<p style="margin:20px 0 0"><a href="${esc(domain)}/admin/" style="color:#8c6e3b">Open the admin dashboard &rarr;</a></p>`, domain);
 
   const results = await Promise.all([
     sendEmail(c.email, `Your Pearl Reserves order request ${order.ref}`, customerHtml, storeEmail),
