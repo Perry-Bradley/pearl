@@ -142,7 +142,12 @@ export async function getConnections(): Promise<ConnectionsConfig> {
   if (Array.isArray(sb) && sb.length > 0 && sb[0]?.payload) {
     return sb[0].payload as ConnectionsConfig;
   }
-  return readJsonFile<ConnectionsConfig>("connections.json");
+  try {
+    return readJsonFile<ConnectionsConfig>("connections.json");
+  } catch {
+    // Not shipped to production (it can hold a service-account key).
+    return { gsc_property: "", ga4_property_id: "", service_account_json: "", updated_at: "" };
+  }
 }
 
 export async function saveConnections(nextConn: ConnectionsConfig): Promise<void> {
