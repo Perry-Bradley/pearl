@@ -218,8 +218,11 @@ export async function sendEmail(to: string, subject: string, html: string, reply
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to: [to], subject, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
+    if (!res.ok) console.error(`[email] Resend rejected "${subject}" to ${to}: ${res.status} ${await res.text().catch(() => "")}`);
+    else console.log(`[email] sent "${subject}" to ${to}`);
     return res.ok;
-  } catch {
+  } catch (err) {
+    console.error(`[email] could not reach Resend for "${subject}":`, err);
     return false;
   }
 }
@@ -229,7 +232,10 @@ export async function sendOrderEmails(
   settings: SiteSettings,
   method?: PaymentMethod
 ): Promise<OrderRequest["email_status"]> {
-  if (!process.env.RESEND_API_KEY) return "not_configured";
+  if (!process.env.RESEND_API_KEY) {
+    console.error(`[email] RESEND_API_KEY is not set; no emails sent for ${order.ref}`);
+    return "not_configured";
+  }
   const domain = settings.domain.replace(/\/$/, "");
   const storeEmail = process.env.ORDER_NOTIFY_EMAIL || publicValue(settings.business_email);
   const c = order.customer;

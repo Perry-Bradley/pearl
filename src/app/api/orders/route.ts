@@ -41,6 +41,7 @@ export async function POST(req: Request) {
 
   // Honeypot: real visitors never fill this hidden field.
   if (str(body.company_website)) {
+    console.warn(`[orders] honeypot filled (${str(body.company_website, 80)}); order dropped`);
     return NextResponse.json({ ok: true, ref: makeOrderRef() });
   }
 
@@ -120,6 +121,7 @@ export async function POST(req: Request) {
   };
 
   order.email_status = await sendOrderEmails(order, settings, method);
+  console.log(`[orders] ${order.ref} received, email ${order.email_status}`);
 
   try {
     await saveOrder(order);
