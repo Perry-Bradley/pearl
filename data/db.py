@@ -16,7 +16,7 @@ DEFAULT_SETTINGS = {
     "domain": "https://pearlreserves.com",
     "business_address": "[CONFIRM CLIENT ADDRESS: Street, City, State/Country, Postal Code]",
     "business_phone": "[CONFIRM CLIENT PHONE]",
-    "business_email": "concierge@pearlreserves.com",
+    "business_email": "info@pearlreserves.com",
     "business_hours": "[CONFIRM BUSINESS HOURS, e.g. Mon-Fri 09:00-18:00 UTC]",
     "same_as_json": json.dumps([]),
     "ga4_id": "",
