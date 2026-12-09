@@ -52,7 +52,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     publisher: {
       "@type": "Organization",
       name: "Pearl Reserves",
-      logo: { "@type": "ImageObject", url: `${domain}/icon.svg` },
+      logo: { "@type": "ImageObject", url: `${domain}/icon-512.png` },
     },
     mainEntityOfPage: `${domain}${gPath}`,
     image: `${domain}/og-cover.jpg`,

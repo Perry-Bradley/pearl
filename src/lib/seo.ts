@@ -89,7 +89,7 @@ export function orgAndWebsiteJsonLd(settings: SiteSettings) {
     "@id": `${domain}/#organization`,
     name: settings.site_name || BRAND,
     url: `${domain}/`,
-    logo: { "@type": "ImageObject", url: `${domain}/icon.svg` },
+    logo: { "@type": "ImageObject", url: `${domain}/icon-512.png` },
     image: `${domain}/og-cover.jpg`,
     description:
       "Fine cultured pearl jewelry: Akoya, Tahitian, White & Golden South Sea, Edison, Freshwater, Baroque and loose pearls with transparent gemological specifications.",
