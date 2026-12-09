@@ -277,8 +277,14 @@ ${itemsTable(order, domain)}
 <p style="margin:0;font-size:12px;color:#8a8780">For your safety, we will never ask for card numbers by email.</p>`, domain);
 
   const storeHtml = emailShell(`
-<p style="font-family:Georgia,serif;font-size:22px;color:#0e1014;margin:0 0 14px">New order request ${esc(order.ref)}</p>
-<p style="margin:0 0 4px"><strong>${esc(c.first_name)} ${esc(c.last_name)}</strong> · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a> · ${esc(c.phone)}</p>
+<p style="font-family:Georgia,serif;font-size:22px;color:#0e1014;margin:0 0 16px">New order ${esc(order.ref)} · ${formatUsd(order.subtotal)}</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;background:#fbf9f5;border-left:3px solid #b5945b"><tr><td style="padding:16px 18px">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8c6e3b;margin-bottom:4px">Client email</div>
+<div style="font-family:Georgia,serif;font-size:20px;color:#0e1014;margin-bottom:12px"><a href="mailto:${esc(c.email)}" style="color:#0e1014;text-decoration:none">${esc(c.email)}</a></div>
+<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent(`Your Pearl Reserves invoice ${order.ref}`)}" style="display:inline-block;background:#8c6e3b;color:#ffffff;text-decoration:none;padding:10px 18px;font-size:13px;letter-spacing:1px">Email the invoice &rarr;</a>
+<div style="margin-top:10px;font-size:12px;color:#777">Or just press Reply: this email replies to the client.</div>
+</td></tr></table>
+<p style="margin:0 0 4px"><strong>${esc(c.first_name)} ${esc(c.last_name)}</strong> · ${esc(c.phone)}</p>
 <p style="margin:0 0 16px">${address}</p>
 <p style="margin:0 0 16px"><strong>Payment preference:</strong> ${esc(pay)}${order.gift ? " · <strong>Gift wrapping requested</strong>" : ""}</p>
 ${order.notes ? `<p style="margin:0 0 16px;padding:12px;background:#f7f4ee"><strong>Client notes:</strong><br>${esc(order.notes).replace(/\n/g, "<br>")}</p>` : ""}
